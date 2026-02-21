@@ -39,6 +39,17 @@
             min-height: 100vh;
         }
 
+        /* SVG Icons */
+        .icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .icon-sm { width: 16px; height: 16px; }
+        .icon-lg { width: 32px; height: 32px; }
+        .icon-xl { width: 48px; height: 48px; }
+
         /* Header */
         .header {
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
@@ -48,10 +59,17 @@
             box-shadow: var(--shadow-lg);
         }
 
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
         .header h1 {
             font-size: 2rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
         }
 
         .header p {
@@ -74,6 +92,9 @@
         }
 
         .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
             padding: 0.75rem 1.5rem;
             border: 2px solid var(--border);
             background: var(--surface);
@@ -81,6 +102,7 @@
             border-radius: var(--radius-sm);
             cursor: pointer;
             font-weight: 500;
+            font-size: 0.95rem;
             transition: all 0.2s;
         }
 
@@ -93,6 +115,10 @@
             background: var(--primary);
             border-color: var(--primary);
             color: white;
+        }
+
+        .nav-btn.active .icon {
+            stroke: white;
         }
 
         /* Main Content */
@@ -135,10 +161,6 @@
             gap: 0.5rem;
         }
 
-        .card-title .icon {
-            font-size: 1.5rem;
-        }
-
         /* Recipe Grid */
         .recipe-grid {
             display: grid;
@@ -168,7 +190,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
+        }
+
+        .recipe-image svg {
+            width: 80px;
+            height: 80px;
+            stroke: white;
+            opacity: 0.8;
         }
 
         .recipe-content {
@@ -217,7 +245,9 @@
         }
 
         .form-label {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
             margin-bottom: 0.5rem;
             font-weight: 500;
             color: var(--text-primary);
@@ -273,8 +303,14 @@
         }
 
         .file-upload-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            stroke: var(--text-secondary);
+        }
+
+        .file-upload:hover .file-upload-icon {
+            stroke: var(--primary);
         }
 
         /* Buttons */
@@ -303,6 +339,10 @@
             box-shadow: var(--shadow);
         }
 
+        .btn-primary .icon {
+            stroke: white;
+        }
+
         .btn-secondary {
             background: var(--surface);
             color: var(--text-primary);
@@ -321,6 +361,10 @@
 
         .btn-danger:hover {
             background: #dc2626;
+        }
+
+        .btn-danger .icon {
+            stroke: white;
         }
 
         .btn-full {
@@ -346,6 +390,9 @@
         .shopping-list-title {
             font-size: 1.25rem;
             font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .shopping-list-actions {
@@ -397,7 +444,6 @@
             border: none;
             color: #ef4444;
             cursor: pointer;
-            font-size: 1.25rem;
             padding: 0.25rem;
             opacity: 0;
             transition: opacity 0.2s;
@@ -411,6 +457,10 @@
             transform: scale(1.1);
         }
 
+        .shopping-item-delete .icon {
+            stroke: #ef4444;
+        }
+
         /* Empty State */
         .empty-state {
             text-align: center;
@@ -419,9 +469,10 @@
         }
 
         .empty-state-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            opacity: 0.5;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            stroke: var(--border);
         }
 
         .empty-state-title {
@@ -487,7 +538,6 @@
         .modal-close {
             background: none;
             border: none;
-            font-size: 1.5rem;
             cursor: pointer;
             color: var(--text-secondary);
             padding: 0.25rem;
@@ -496,6 +546,10 @@
 
         .modal-close:hover {
             color: var(--text-primary);
+        }
+
+        .modal-close .icon {
+            stroke: currentColor;
         }
 
         .modal-body {
@@ -521,8 +575,8 @@
                 font-size: 0.875rem;
             }
 
-            .calculator {
-                padding: 1.5rem;
+            .nav-btn span {
+                display: none;
             }
 
             .modal {
@@ -575,12 +629,24 @@
             border-left-color: var(--primary);
         }
 
+        .toast.success .icon {
+            stroke: var(--primary);
+        }
+
         .toast.error {
             border-left-color: #ef4444;
         }
 
+        .toast.error .icon {
+            stroke: #ef4444;
+        }
+
         .toast.info {
             border-left-color: #3b82f6;
+        }
+
+        .toast.info .icon {
+            stroke: #3b82f6;
         }
 
         @keyframes slideIn {
@@ -633,8 +699,14 @@
         }
 
         .image-preview-icon {
-            font-size: 2rem;
+            width: 48px;
+            height: 48px;
             margin-bottom: 0.5rem;
+            stroke: var(--text-secondary);
+        }
+
+        .image-preview:hover .image-preview-icon {
+            stroke: var(--primary);
         }
 
         /* Nutrition facts */
@@ -685,6 +757,13 @@
             object-fit: cover;
         }
 
+        .recipe-detail-header svg {
+            width: 120px;
+            height: 120px;
+            stroke: white;
+            opacity: 0.6;
+        }
+
         .recipe-detail-content {
             padding: 2rem;
         }
@@ -702,6 +781,12 @@
             color: var(--text-secondary);
         }
 
+        .recipe-detail-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
         .recipe-section {
             margin-bottom: 2rem;
         }
@@ -711,6 +796,13 @@
             font-weight: 600;
             margin-bottom: 1rem;
             color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .recipe-section-title .icon {
+            stroke: var(--primary);
         }
 
         .ingredients-list {
@@ -787,6 +879,10 @@
             color: var(--primary);
         }
 
+        .back-btn .icon {
+            stroke: currentColor;
+        }
+
         /* Stats cards */
         .stats-grid {
             display: grid;
@@ -813,6 +909,10 @@
             color: var(--text-secondary);
             font-size: 0.875rem;
             margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
         }
 
         /* Filter tags */
@@ -869,72 +969,223 @@
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-secondary);
-            font-size: 1.25rem;
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-secondary);
         }
 
-        /* Loading state */
-        .loading {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 3rem;
-        }
-
-        .spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid var(--border);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Animations */
-        .fade-in {
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Print styles */
-        @media print {
-            .nav, .btn, .file-upload {
-                display: none !important;
-            }
-            
-            .recipe-card {
-                break-inside: avoid;
-            }
-        }
+        /* Category icons colors */
+        .category-breakfast { color: #f59e0b; }
+        .category-lunch { color: #f97316; }
+        .category-dinner { color: #8b5cf6; }
+        .category-snack { color: #ec4899; }
+        .category-dessert { color: #06b6d4; }
     </style>
 </head>
 <body>
+    <!-- SVG Icons Library (Hidden) -->
+    <svg style="display: none;">
+        <defs>
+            <!-- Salad/Food Icon -->
+            <symbol id="icon-salad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 1 0 10 10H12V2z"/>
+                <path d="M12 12L2.5 12"/>
+                <path d="M12 12v9"/>
+                <path d="M12 12l7-7"/>
+                <path d="M12 12l7 7"/>
+            </symbol>
+            
+            <!-- Book/Recipes Icon -->
+            <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </symbol>
+            
+            <!-- Plus/Add Icon -->
+            <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+            </symbol>
+            
+            <!-- Shopping Cart Icon -->
+            <symbol id="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"/>
+                <circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </symbol>
+            
+            <!-- Clock/Time Icon -->
+            <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+            </symbol>
+            
+            <!-- Fire/Calories Icon -->
+            <symbol id="icon-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+            </symbol>
+            
+            <!-- Search Icon -->
+            <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </symbol>
+            
+            <!-- Camera/Photo Icon -->
+            <symbol id="icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+            </symbol>
+            
+            <!-- Save Icon -->
+            <symbol id="icon-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+            </symbol>
+            
+            <!-- Trash/Delete Icon -->
+            <symbol id="icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </symbol>
+            
+            <!-- Edit Icon -->
+            <symbol id="icon-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </symbol>
+            
+            <!-- Print Icon -->
+            <symbol id="icon-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+            </symbol>
+            
+            <!-- Check Icon -->
+            <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </symbol>
+            
+            <!-- X/Close Icon -->
+            <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </symbol>
+            
+            <!-- Info Icon -->
+            <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </symbol>
+            
+            <!-- Arrow Left Icon -->
+            <symbol id="icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="12 19 5 12 12 5"/>
+            </symbol>
+            
+            <!-- Leaf/Vegan Icon -->
+            <symbol id="icon-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </symbol>
+            
+            <!-- Protein/Meat Icon -->
+            <symbol id="icon-protein" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 8a5 5 0 0 1 0 8"/>
+                <path d="M19 5a9 9 0 0 1 0 14"/>
+                <path d="M4 12a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v0a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/>
+            </symbol>
+            
+            <!-- Chef Hat Icon -->
+            <symbol id="icon-chef" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/>
+                <line x1="6" y1="17" x2="18" y2="17"/>
+            </symbol>
+            
+            <!-- Utensils Icon -->
+            <symbol id="icon-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+                <path d="M7 2v20"/>
+                <path d="M21 2v10a5 5 0 0 1-10 0V2"/>
+                <path d="M21 12v8"/>
+            </symbol>
+            
+            <!-- List Icon -->
+            <symbol id="icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"/>
+                <line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <line x1="3" y1="6" x2="3.01" y2="6"/>
+                <line x1="3" y1="12" x2="3.01" y2="12"/>
+                <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </symbol>
+            
+            <!-- Breakfast Icon (Sun) -->
+            <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </symbol>
+            
+            <!-- Moon/Dinner Icon -->
+            <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </symbol>
+            
+            <!-- Snack Icon (Cookie) -->
+            <symbol id="icon-cookie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="8" cy="9" r="1.5"/>
+                <circle cx="15" cy="8" r="1.5"/>
+                <circle cx="14" cy="15" r="1.5"/>
+                <circle cx="9" cy="14" r="1.5"/>
+            </symbol>
+            
+            <!-- Cake/Dessert Icon -->
+            <symbol id="icon-cake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
+                <path d="M4 16s1.5-2 4-2 4 3 8 3 4-3 4-3"/>
+                <path d="M12 11V3"/>
+                <path d="M12 3a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3 3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/>
+            </symbol>
+        </defs>
+    </svg>
+
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
     <!-- Header -->
     <header class="header">
-        <h1>🥗 Healthy Recipes</h1>
-        <p>Entdecke gesunde Rezepte & erstelle deine Einkaufsliste</p>
+        <div class="header-content">
+            <svg class="icon-xl" style="stroke: white;"><use href="#icon-salad"/></svg>
+            <h1>Healthy Recipes</h1>
+        </div>
+        <p>Entdecke gesunde Rezepte und erstelle deine Einkaufsliste</p>
     </header>
 
     <!-- Navigation -->
     <nav class="nav">
         <button class="nav-btn active" data-section="recipes" onclick="showSection('recipes')">
-            📖 Rezepte
+            <svg class="icon"><use href="#icon-book"/></svg>
+            <span>Rezepte</span>
         </button>
         <button class="nav-btn" data-section="add" onclick="showSection('add')">
-            ➕ Rezept hinzufügen
+            <svg class="icon"><use href="#icon-plus"/></svg>
+            <span>Rezept hinzufugen</span>
         </button>
         <button class="nav-btn" data-section="shopping" onclick="showSection('shopping')">
-            🛒 Einkaufsliste
+            <svg class="icon"><use href="#icon-cart"/></svg>
+            <span>Einkaufsliste</span>
         </button>
     </nav>
 
@@ -945,26 +1196,35 @@
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-value" id="totalRecipes">0</div>
-                    <div class="stat-label">Rezepte</div>
+                    <div class="stat-label">
+                        <svg class="icon-sm"><use href="#icon-book"/></svg>
+                        Rezepte
+                    </div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value" id="totalCalories">0</div>
-                    <div class="stat-label">Ø Kalorien</div>
+                    <div class="stat-label">
+                        <svg class="icon-sm"><use href="#icon-fire"/></svg>
+                        O Kalorien
+                    </div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value" id="shoppingItems">0</div>
-                    <div class="stat-label">Einkaufsliste</div>
+                    <div class="stat-label">
+                        <svg class="icon-sm"><use href="#icon-cart"/></svg>
+                        Einkaufsliste
+                    </div>
                 </div>
             </div>
 
             <div class="search-box">
-                <span class="search-icon">🔍</span>
+                <svg class="search-icon"><use href="#icon-search"/></svg>
                 <input type="text" class="search-input" id="searchInput" placeholder="Rezepte durchsuchen..." oninput="searchRecipes()">
             </div>
 
             <div class="filter-tags" id="filterTags">
                 <button class="filter-tag active" data-filter="all">Alle</button>
-                <button class="filter-tag" data-filter="frühstück">Frühstück</button>
+                <button class="filter-tag" data-filter="fruhstuck">Fruhstuck</button>
                 <button class="filter-tag" data-filter="mittagessen">Mittagessen</button>
                 <button class="filter-tag" data-filter="abendessen">Abendessen</button>
                 <button class="filter-tag" data-filter="snack">Snack</button>
@@ -977,9 +1237,9 @@
             </div>
 
             <div class="empty-state" id="emptyRecipes" style="display: none;">
-                <div class="empty-state-icon">🍽️</div>
+                <svg class="empty-state-icon"><use href="#icon-utensils"/></svg>
                 <div class="empty-state-title">Keine Rezepte gefunden</div>
-                <p>Füge dein erstes Rezept hinzu oder passe deine Suche an.</p>
+                <p>Fuge dein erstes Rezept hinzu oder passe deine Suche an.</p>
             </div>
         </section>
 
@@ -987,35 +1247,47 @@
         <section id="add" class="section">
             <div class="card">
                 <div class="card-title">
-                    <span class="icon">📝</span>
-                    Neues Rezept hinzufügen
+                    <svg class="icon"><use href="#icon-plus"/></svg>
+                    Neues Rezept hinzufugen
                 </div>
 
                 <form id="recipeForm" onsubmit="saveRecipe(event)">
                     <div class="form-group">
-                        <label class="form-label">Rezeptname *</label>
+                        <label class="form-label">
+                            <svg class="icon-sm"><use href="#icon-chef"/></svg>
+                            Rezeptname *
+                        </label>
                         <input type="text" class="form-input" id="recipeName" required placeholder="z.B. Quinoa-Bowl mit Avocado">
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Kategorie *</label>
+                        <label class="form-label">
+                            <svg class="icon-sm"><use href="#icon-list"/></svg>
+                            Kategorie *
+                        </label>
                         <select class="form-select" id="recipeCategory" required>
-                            <option value="">Kategorie wählen...</option>
-                            <option value="frühstück">🌅 Frühstück</option>
-                            <option value="mittagessen">🌞 Mittagessen</option>
-                            <option value="abendessen">🌙 Abendessen</option>
-                            <option value="snack">🥨 Snack</option>
-                            <option value="dessert">🍰 Dessert</option>
+                            <option value="">Kategorie wahlen...</option>
+                            <option value="fruhstuck">Fruhstuck</option>
+                            <option value="mittagessen">Mittagessen</option>
+                            <option value="abendessen">Abendessen</option>
+                            <option value="snack">Snack</option>
+                            <option value="dessert">Dessert</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Zubereitungszeit (Minuten)</label>
+                        <label class="form-label">
+                            <svg class="icon-sm"><use href="#icon-clock"/></svg>
+                            Zubereitungszeit (Minuten)
+                        </label>
                         <input type="number" class="form-input" id="prepTime" min="1" placeholder="z.B. 30">
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Nährwerte pro Portion</label>
+                        <label class="form-label">
+                            <svg class="icon-sm"><use href="#icon-fire"/></svg>
+                            Nahrwerte pro Portion
+                        </label>
                         <div class="nutrition-grid">
                             <div class="nutrition-item" style="background: var(--surface); padding: 0.75rem;">
                                 <input type="number" class="form-input" id="calories" min="0" placeholder="kcal" style="text-align: center;">
@@ -1037,23 +1309,32 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Zutaten (eine pro Zeile)</label>
+                        <label class="form-label">
+                            <svg class="icon-sm"><use href="#icon-list"/></svg>
+                            Zutaten (eine pro Zeile)
+                        </label>
                         <textarea class="form-textarea" id="ingredients" placeholder="200g Quinoa&#10;1 Avocado&#10;100g Kirschtomaten&#10;..." required></textarea>
-                        <div class="form-hint">Format: Menge + Zutat (z.B. "200g Hähnchenbrust")</div>
+                        <div class="form-hint">Format: Menge + Zutat (z.B. "200g Hahnchenbrust")</div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Zubereitung</label>
-                        <textarea class="form-textarea" id="instructions" placeholder="1. Quinoa nach Packungsanweisung kochen&#10;2. Gemüse waschen und schneiden&#10;3. Alles vermischen und mit Dressing beträufeln&#10;..." rows="5"></textarea>
+                        <label class="form-label">
+                            <svg class="icon-sm"><use href="#icon-utensils"/></svg>
+                            Zubereitung
+                        </label>
+                        <textarea class="form-textarea" id="instructions" placeholder="1. Quinoa nach Packungsanweisung kochen&#10;2. Gemuse waschen und schneiden&#10;3. Alles vermischen und mit Dressing betraufeln&#10;..." rows="5"></textarea>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Rezeptfoto</label>
+                        <label class="form-label">
+                            <svg class="icon-sm"><use href="#icon-camera"/></svg>
+                            Rezeptfoto
+                        </label>
                         <div class="image-preview" id="imagePreview" onclick="document.getElementById('recipeImage').click()">
                             <div class="image-preview-content">
-                                <div class="image-preview-icon">📷</div>
+                                <svg class="image-preview-icon"><use href="#icon-camera"/></svg>
                                 <div class="image-preview-text">Klicken um Foto hochzuladen</div>
-                                <div class="image-preview-text" style="font-size: 0.75rem; margin-top: 0.5rem;">Unterstützt: JPG, PNG, WebP (max. 5MB)</div>
+                                <div class="image-preview-text" style="font-size: 0.75rem; margin-top: 0.5rem;">Unterstutzt: JPG, PNG, WebP (max. 5MB)</div>
                             </div>
                         </div>
                         <input type="file" id="recipeImage" accept="image/*" onchange="handleImageUpload(event)">
@@ -1061,10 +1342,12 @@
 
                     <div style="display: flex; gap: 1rem; margin-top: 2rem;">
                         <button type="submit" class="btn btn-primary btn-full">
-                            💾 Rezept speichern
+                            <svg class="icon-sm" style="stroke: white;"><use href="#icon-save"/></svg>
+                            Rezept speichern
                         </button>
                         <button type="button" class="btn btn-secondary" onclick="resetForm()">
-                            Zurücksetzen
+                            <svg class="icon-sm"><use href="#icon-x"/></svg>
+                            Zurucksetzen
                         </button>
                     </div>
                 </form>
@@ -1075,13 +1358,18 @@
         <section id="shopping" class="section">
             <div class="shopping-list">
                 <div class="shopping-list-header">
-                    <div class="shopping-list-title">🛒 Einkaufsliste</div>
+                    <div class="shopping-list-title">
+                        <svg class="icon"><use href="#icon-cart"/></svg>
+                        Einkaufsliste
+                    </div>
                     <div class="shopping-list-actions">
                         <button class="btn btn-secondary" onclick="printShoppingList()">
-                            🖨️ Drucken
+                            <svg class="icon-sm"><use href="#icon-print"/></svg>
+                            Drucken
                         </button>
                         <button class="btn btn-danger" onclick="clearShoppingList()">
-                            🗑️ Leeren
+                            <svg class="icon-sm" style="stroke: white;"><use href="#icon-trash"/></svg>
+                            Leeren
                         </button>
                     </div>
                 </div>
@@ -1089,9 +1377,9 @@
                     <!-- Shopping items will be loaded here -->
                 </div>
                 <div class="empty-state" id="emptyShopping">
-                    <div class="empty-state-icon">🛒</div>
+                    <svg class="empty-state-icon"><use href="#icon-cart"/></svg>
                     <div class="empty-state-title">Deine Einkaufsliste ist leer</div>
-                    <p>Füge Zutaten aus Rezepten hinzu, die du kochen möchtest.</p>
+                    <p>Fuge Zutaten aus Rezepten hinzu, die du kochen mochtest.</p>
                 </div>
             </div>
         </section>
@@ -1102,7 +1390,9 @@
         <div class="modal" onclick="event.stopPropagation()">
             <div class="modal-header">
                 <div class="modal-title" id="modalTitle">Rezept Details</div>
-                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg class="icon"><use href="#icon-x"/></svg>
+                </button>
             </div>
             <div class="modal-body" id="modalBody">
                 <!-- Recipe details will be loaded here -->
@@ -1110,14 +1400,20 @@
         </div>
     </div>
 
-    <!-- Toast Container -->
-    <div class="toast-container" id="toastContainer"></div>
-
     <script>
         // Data Storage
         let recipes = JSON.parse(localStorage.getItem('healthyRecipes')) || [];
         let shoppingList = JSON.parse(localStorage.getItem('shoppingList')) || [];
         let currentImage = null;
+
+        // SVG Icons for categories
+        const categoryIcons = {
+            'fruhstuck': 'sun',
+            'mittagessen': 'fire',
+            'abendessen': 'moon',
+            'snack': 'cookie',
+            'dessert': 'cake'
+        };
 
         // Dummy Data
         const dummyRecipes = [
@@ -1130,22 +1426,22 @@
                 protein: 15,
                 carbs: 45,
                 fat: 22,
-                ingredients: ['200g Quinoa', '1 Avocado', '100g Kirschtomaten', '50g Feta', '1 EL Olivenöl', 'Salz & Pfeffer'],
-                instructions: '1. Quinoa nach Packungsanweisung kochen.\n2. Avocado würfeln, Tomaten halbieren.\n3. Alle Zutaten in einer Schüssel vermischen.\n4. Mit Olivenöl, Salz und Pfeffer abschmecken.',
+                ingredients: ['200g Quinoa', '1 Avocado', '100g Kirschtomaten', '50g Feta', '1 EL Olivenol', 'Salz & Pfeffer'],
+                instructions: '1. Quinoa nach Packungsanweisung kochen.\n2. Avocado wurfeln, Tomaten halbieren.\n3. Alle Zutaten in einer Schussel vermischen.\n4. Mit Olivenol, Salz und Pfeffer abschmecken.',
                 image: null,
                 date: new Date().toISOString()
             },
             {
                 id: 'dummy-2',
                 name: 'Overnight Oats mit Beeren',
-                category: 'frühstück',
+                category: 'fruhstuck',
                 prepTime: 5,
                 calories: 350,
                 protein: 12,
                 carbs: 55,
                 fat: 8,
                 ingredients: ['60g Haferflocken', '150ml Mandelmilch', '1 EL Chiasamen', '1 TL Honig', '100g gemischte Beeren', '1 TL Zimt'],
-                instructions: '1. Haferflocken, Milch, Chiasamen und Honig in einem Glas vermischen.\n2. Über Nacht im Kühlschrank quellen lassen.\n3. Am Morgen mit Beeren und Zimt garnieren.',
+                instructions: '1. Haferflocken, Milch, Chiasamen und Honig in einem Glas vermischen.\n2. Uber Nacht im Kuhlschrank quellen lassen.\n3. Am Morgen mit Beeren und Zimt garnieren.',
                 image: null,
                 date: new Date().toISOString()
             },
@@ -1158,8 +1454,8 @@
                 protein: 35,
                 carbs: 8,
                 fat: 24,
-                ingredients: ['200g Lachsfilet', '300g grüner Spargel', '1 Zitrone', '2 EL Olivenöl', '2 Knoblauchzehen', 'Salz & Pfeffer', 'Dill zum Garnieren'],
-                instructions: '1. Spargel waschen, holzige Enden entfernen.\n2. Lachs mit Salz, Pfeffer und Zitronensaft würzen.\n3. Spargel mit Olivenöl und Knoblauch marinieren.\n4. Lachs und Spargel 12-15 Minuten grillen.\n5. Mit Dill garnieren und servieren.',
+                ingredients: ['200g Lachsfilet', '300g gruner Spargel', '1 Zitrone', '2 EL Olivenol', '2 Knoblauchzehen', 'Salz & Pfeffer', 'Dill zum Garnieren'],
+                instructions: '1. Spargel waschen, holzige Enden entfernen.\n2. Lachs mit Salz, Pfeffer und Zitronensaft wurzen.\n3. Spargel mit Olivenol und Knoblauch marinieren.\n4. Lachs und Spargel 12-15 Minuten grillen.\n5. Mit Dill garnieren und servieren.',
                 image: null,
                 date: new Date().toISOString()
             }
@@ -1220,18 +1516,24 @@
             grid.innerHTML = filtered.map(recipe => `
                 <div class="recipe-card" onclick="showRecipeDetail('${recipe.id}')">
                     <div class="recipe-image">
-                        ${recipe.image ? `<img src="${recipe.image}" alt="${recipe.name}">` : '🥗'}
+                        ${recipe.image ? `<img src="${recipe.image}" alt="${recipe.name}">` : `<svg><use href="#icon-salad"/></svg>`}
                     </div>
                     <div class="recipe-content">
                         <div class="recipe-title">${recipe.name}</div>
                         <div class="recipe-meta">
-                            <span>⏱️ ${recipe.prepTime} Min.</span>
-                            <span>🔥 ${recipe.calories} kcal</span>
+                            <span>
+                                <svg class="icon-sm"><use href="#icon-clock"/></svg>
+                                ${recipe.prepTime} Min.
+                            </span>
+                            <span>
+                                <svg class="icon-sm"><use href="#icon-fire"/></svg>
+                                ${recipe.calories} kcal
+                            </span>
                         </div>
                         <div class="recipe-tags">
                             <span class="tag">${getCategoryLabel(recipe.category)}</span>
-                            ${recipe.protein > 20 ? '<span class="tag">💪 Protein</span>' : ''}
-                            ${recipe.calories < 400 ? '<span class="tag">🥗 Light</span>' : ''}
+                            ${recipe.protein > 20 ? '<span class="tag">Protein</span>' : ''}
+                            ${recipe.calories < 400 ? '<span class="tag">Light</span>' : ''}
                         </div>
                     </div>
                 </div>
@@ -1240,11 +1542,11 @@
 
         function getCategoryLabel(category) {
             const labels = {
-                'frühstück': '🌅 Frühstück',
-                'mittagessen': '🌞 Mittagessen',
-                'abendessen': '🌙 Abendessen',
-                'snack': '🥨 Snack',
-                'dessert': '🍰 Dessert'
+                'fruhstuck': 'Fruhstuck',
+                'mittagessen': 'Mittagessen',
+                'abendessen': 'Abendessen',
+                'snack': 'Snack',
+                'dessert': 'Dessert'
             };
             return labels[category] || category;
         }
@@ -1271,17 +1573,29 @@
             document.getElementById('modalBody').innerHTML = `
                 <div class="recipe-detail">
                     <div class="recipe-detail-header">
-                        ${recipe.image ? `<img src="${recipe.image}" alt="${recipe.name}">` : '<div style="font-size: 6rem;">🥗</div>'}
+                        ${recipe.image ? `<img src="${recipe.image}" alt="${recipe.name}">` : '<svg><use href="#icon-salad"/></svg>'}
                     </div>
                     <div class="recipe-detail-content">
                         <div class="recipe-detail-meta">
-                            <span>⏱️ ${recipe.prepTime} Min.</span>
-                            <span>🔥 ${recipe.calories} kcal</span>
-                            <span>💪 ${recipe.protein}g Protein</span>
+                            <span>
+                                <svg class="icon-sm"><use href="#icon-clock"/></svg>
+                                ${recipe.prepTime} Min.
+                            </span>
+                            <span>
+                                <svg class="icon-sm"><use href="#icon-fire"/></svg>
+                                ${recipe.calories} kcal
+                            </span>
+                            <span>
+                                <svg class="icon-sm"><use href="#icon-protein"/></svg>
+                                ${recipe.protein}g Protein
+                            </span>
                         </div>
                         
                         <div class="recipe-section">
-                            <div class="recipe-section-title">🥬 Nährwerte pro Portion</div>
+                            <div class="recipe-section-title">
+                                <svg class="icon-sm"><use href="#icon-fire"/></svg>
+                                Nahrwerte pro Portion
+                            </div>
                             <div class="nutrition-grid">
                                 <div class="nutrition-item">
                                     <div class="nutrition-value">${recipe.calories}</div>
@@ -1303,7 +1617,10 @@
                         </div>
 
                         <div class="recipe-section">
-                            <div class="recipe-section-title">📝 Zutaten</div>
+                            <div class="recipe-section-title">
+                                <svg class="icon-sm"><use href="#icon-list"/></svg>
+                                Zutaten
+                            </div>
                             <ul class="ingredients-list">
                                 ${recipe.ingredients.map(ing => `
                                     <li>
@@ -1313,12 +1630,16 @@
                                 `).join('')}
                             </ul>
                             <button class="btn btn-primary btn-full" style="margin-top: 1rem;" onclick="addToShoppingList('${recipe.id}')">
-                                🛒 Zur Einkaufsliste hinzufügen
+                                <svg class="icon-sm" style="stroke: white;"><use href="#icon-cart"/></svg>
+                                Zur Einkaufsliste hinzufugen
                             </button>
                         </div>
 
                         <div class="recipe-section">
-                            <div class="recipe-section-title">👨‍🍳 Zubereitung</div>
+                            <div class="recipe-section-title">
+                                <svg class="icon-sm"><use href="#icon-chef"/></svg>
+                                Zubereitung
+                            </div>
                             <ol class="steps-list">
                                 ${recipe.instructions.split('\n').filter(step => step.trim()).map(step => `
                                     <li>${step.replace(/^\d+\.\s*/, '')}</li>
@@ -1328,10 +1649,12 @@
 
                         <div style="display: flex; gap: 1rem; margin-top: 2rem;">
                             <button class="btn btn-secondary" onclick="editRecipe('${recipe.id}')">
-                                ✏️ Bearbeiten
+                                <svg class="icon-sm"><use href="#icon-edit"/></svg>
+                                Bearbeiten
                             </button>
                             <button class="btn btn-danger" onclick="deleteRecipe('${recipe.id}')">
-                                🗑️ Löschen
+                                <svg class="icon-sm" style="stroke: white;"><use href="#icon-trash"/></svg>
+                                Loschen
                             </button>
                         </div>
                     </div>
@@ -1352,7 +1675,7 @@
             if (!file) return;
 
             if (file.size > 5 * 1024 * 1024) {
-                showToast('Bild zu groß (max. 5MB)', 'error');
+                showToast('Bild zu gross (max. 5MB)', 'error');
                 return;
             }
 
@@ -1437,14 +1760,14 @@
 
         // Delete Recipe
         function deleteRecipe(recipeId) {
-            if (!confirm('Möchtest du dieses Rezept wirklich löschen?')) return;
+            if (!confirm('Mochtest du dieses Rezept wirklich loschen?')) return;
 
             recipes = recipes.filter(r => r.id !== recipeId);
             saveRecipes();
             closeModal();
             renderRecipes();
             updateStats();
-            showToast('Rezept gelöscht', 'success');
+            showToast('Rezept geloscht', 'success');
         }
 
         // Reset Form
@@ -1455,9 +1778,9 @@
             const preview = document.getElementById('imagePreview');
             preview.innerHTML = `
                 <div class="image-preview-content">
-                    <div class="image-preview-icon">📷</div>
+                    <svg class="image-preview-icon"><use href="#icon-camera"/></svg>
                     <div class="image-preview-text">Klicken um Foto hochzuladen</div>
-                    <div class="image-preview-text" style="font-size: 0.75rem; margin-top: 0.5rem;">Unterstützt: JPG, PNG, WebP (max. 5MB)</div>
+                    <div class="image-preview-text" style="font-size: 0.75rem; margin-top: 0.5rem;">Unterstutzt: JPG, PNG, WebP (max. 5MB)</div>
                 </div>
             `;
             preview.classList.remove('has-image');
@@ -1498,7 +1821,7 @@
             saveShoppingList();
             renderShoppingList();
             updateStats();
-            showToast('Zutaten zur Einkaufsliste hinzugefügt', 'success');
+            showToast('Zutaten zur Einkaufsliste hinzugefugt', 'success');
         }
 
         function saveShoppingList() {
@@ -1543,7 +1866,9 @@
                         ${item.checked ? 'checked' : ''} 
                         onchange="toggleShoppingItem('${item.id}')">
                     <span class="shopping-item-text">${item.name}</span>
-                    <button class="shopping-item-delete" onclick="deleteShoppingItem('${item.id}')">&times;</button>
+                    <button class="shopping-item-delete" onclick="deleteShoppingItem('${item.id}')">
+                        <svg class="icon-sm"><use href="#icon-x"/></svg>
+                    </button>
                 </div>
             `;
         }
@@ -1565,7 +1890,7 @@
         }
 
         function clearShoppingList() {
-            if (!confirm('Möchtest du wirklich alle Einträge löschen?')) return;
+            if (!confirm('Mochtest du wirklich alle Eintrage loschen?')) return;
             shoppingList = [];
             saveShoppingList();
             renderShoppingList();
@@ -1595,8 +1920,16 @@
             const toast = document.createElement('div');
             toast.className = `toast ${type}`;
             
-            const icon = type === 'success' ? '✓' : type === 'error' ? '✗' : 'ℹ';
-            toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+            const icons = {
+                success: 'check',
+                error: 'x',
+                info: 'info'
+            };
+            
+            toast.innerHTML = `
+                <svg class="icon-sm"><use href="#icon-${icons[type]}"/></svg>
+                <span>${message}</span>
+            `;
             
             container.appendChild(toast);
             
